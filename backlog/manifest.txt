@@ -1,0 +1,10 @@
+US1|Inscription et connexion du candidat|Must Have|Authentification
+US2|Saisie du profil en texte libre|Must Have|Candidat
+US3|Consultation du catalogue de thèmes|Must Have|Thème
+US4|Gestion du catalogue par le responsable|Must Have|Thème
+US5|Micro-service IA de recommandation|Must Have|FastAPI / IA
+US6|Affichage du top 3 dans l'interface|Must Have|React
+US7|Historique des recommandations et demande de formation|Must Have|Persistance
+US8|Évaluation de la qualité du modèle|Should Have|IA / Qualité
+US9|Planification des sessions et des salles|Should Have|Session / Salle
+US10|Retour du candidat sur la pertinence|Could Have|Recommandation
