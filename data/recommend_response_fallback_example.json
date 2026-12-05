@@ -1,0 +1,31 @@
+{
+  "candidate_id": 45,
+  "strategy": "popular_fallback",
+  "recommendations": [
+    {
+      "theme_id": 2,
+      "theme_name": "API REST avec Spring Boot",
+      "score": 0.0,
+      "matched_keywords": [],
+      "reason": "Thème parmi les plus demandés."
+    },
+    {
+      "theme_id": 17,
+      "theme_name": "SQL et bases de données relationnelles",
+      "score": 0.0,
+      "matched_keywords": [],
+      "reason": "Thème parmi les plus demandés."
+    },
+    {
+      "theme_id": 21,
+      "theme_name": "Docker et conteneurisation",
+      "score": 0.0,
+      "matched_keywords": [],
+      "reason": "Thème parmi les plus demandés."
+    }
+  ],
+  "warnings": [
+    "Profil vide : recommandation basée sur la popularité."
+  ],
+  "model_version": "minilm-multilingual-v1"
+}

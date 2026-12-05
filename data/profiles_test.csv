@@ -1,0 +1,26 @@
+profile_id,objectives,skills,level,expected_theme_ids,expected_strategy
+P01,Je veux développer des API REST pour une banque,"Java, bases SQL",INTERMEDIAIRE,2;3,embedding_similarity
+P02,Je souhaite créer des applications mobiles pour Android et iOS,JavaScript de base,INTERMEDIAIRE,9,embedding_similarity
+P03,Je veux apprendre à déployer mes applications dans des conteneurs,"Linux, ligne de commande",DEBUTANT,21,embedding_similarity
+P04,Je veux construire un moteur de recherche sémantique,"Python, scikit-learn",AVANCE,14;15,embedding_similarity
+P05,Je veux créer des interfaces web modernes et réactives,"HTML, CSS, JavaScript",INTERMEDIAIRE,6;7,embedding_similarity
+P06,Je débute en programmation et je veux comprendre les bases du web,Aucune,DEBUTANT,8,embedding_similarity
+P07,Je veux sécuriser mes API avec des tokens et des rôles,"Spring Boot, REST",AVANCE,3,embedding_similarity
+P08,Je veux automatiser mes déploiements à chaque push,"Git, Docker",INTERMEDIAIRE,23,embedding_similarity
+P09,Je veux analyser des données de ventes avec Python,Excel,DEBUTANT,10;20,embedding_similarity
+P10,Je veux entraîner des modèles de classification,"Python, statistiques",INTERMEDIAIRE,12,embedding_similarity
+P11,Je souhaite construire un chatbot qui répond à partir de nos documents internes,"Python, API",AVANCE,15,embedding_similarity
+P12,Je veux connecter des capteurs et envoyer leurs mesures vers le cloud,"C, électronique",INTERMEDIAIRE,27;25,embedding_similarity
+P13,Je veux apprendre à gérer une équipe projet avec Scrum,Aucune,DEBUTANT,29,embedding_similarity
+P14,Je veux optimiser mes requêtes et mes index PostgreSQL,SQL,AVANCE,18,embedding_similarity
+P15,Je veux découper mon monolithe en services indépendants,"Spring Boot, Docker",AVANCE,5,embedding_similarity
+P16,Je veux mettre en place des tableaux de bord pour la direction,Excel,DEBUTANT,20,embedding_similarity
+P17,Je veux orchestrer des conteneurs en production,Docker,AVANCE,22,embedding_similarity
+P18,Je veux écrire des tests automatisés fiables pour mon code Java,"Java, JUnit débutant",INTERMEDIAIRE,28,embedding_similarity
+P19,Je veux travailler en équipe avec des branches et des pull requests,Aucune,DEBUTANT,24,embedding_similarity
+P20,Je veux exposer un modèle d'IA via une API Python rapide,"Python, machine learning",INTERMEDIAIRE,11,embedding_similarity
+P21,Je veux modéliser une base de données pour une application de gestion,Aucune,DEBUTANT,17,embedding_similarity
+P22,Je veux stocker des documents JSON et gérer du cache haute performance,SQL,INTERMEDIAIRE,19,embedding_similarity
+P23,Je veux comprendre les failles OWASP et protéger mes applications web,"Web, API",INTERMEDIAIRE,26,embedding_similarity
+P24,Je veux concevoir une architecture propre avec des design patterns,"Java, POO",INTERMEDIAIRE,30,embedding_similarity
+P25,,,,,popular_fallback

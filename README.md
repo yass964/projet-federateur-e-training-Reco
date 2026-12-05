@@ -54,7 +54,9 @@ Versions recommandées :
 ├── frontend/      application React
 ├── backend/       API Spring Boot
 ├── ai-service/    micro-service FastAPI
-├── docs/          fiche de cadrage, backlog et pitch
+├── database/      schema.sql, seed.sql, verify.sql (PostgreSQL 16 + pgvector)
+├── data/          catalogue de 30 thèmes, profils de test, exemples JSON du contrat IA
+├── docs/          fiche de cadrage, backlog, pitch, architecture, diagrammes (ERD, C4)
 ├── backlog/       User Stories (une par fichier)
 ├── scripts/       script d'initialisation GitHub
 └── .github/       workflows GitHub Actions
@@ -72,12 +74,22 @@ Versions recommandées :
 - Fiche de cadrage : [`docs/fiche_cadrage.md`](docs/fiche_cadrage.md)
 - Backlog initial (10 User Stories, MoSCoW) : [`docs/backlog.md`](docs/backlog.md)
 - Flash-Pitch de 3 minutes (script et questions d'arbitrage) : [`docs/pitch.md`](docs/pitch.md), version PDF : [`docs/pitch.pdf`](docs/pitch.pdf)
+- Architecture, ERD et schéma C4 (Séance 2) : [`docs/architecture.md`](docs/architecture.md), images dans [`docs/diagrams/`](docs/diagrams/)
+- Préparation de la revue technique H3 : [`docs/revue_technique_h3.md`](docs/revue_technique_h3.md)
 - Tableau Kanban : onglet **Projects** du dépôt GitHub
 
-## Démarrage rapide
-
-Le code applicatif sera ajouté au fil des séances (S2 : conception et base de données, S3 : service IA, S4 : backend, S5 : frontend, S6 : tests et CI/CD, S7 : déploiement). Une fois disponible :
+## Démarrage rapide (base de données, Séance 2)
 
 ```bash
-docker compose up --build
+cp .env.example .env            # adapter le mot de passe
+docker compose up -d
+docker compose ps               # le service database doit être "healthy"
 ```
+
+- Adminer : http://localhost:8080 (Système PostgreSQL, serveur `database`, identifiants du `.env`)
+- psql : `docker compose exec database psql -U postgres -d etraining_db`
+- Vérifications : `docker compose exec -T database psql -U postgres -d etraining_db < database/verify.sql`
+- Réinitialiser (rejoue schema et seed) : `docker compose down -v && docker compose up -d`
+- Comptes de démo (mot de passe `Password123!`) : `responsable@etraining.example`, `mohammed@example.com`, `sarra@example.com`, `nouveau@example.com`
+
+Le reste du code applicatif sera ajouté au fil des séances (S3 : service IA, S4 : backend, S5 : frontend, S6 : tests et CI/CD, S7 : déploiement) ; la commande `docker compose up --build` démarrera alors toute la pile.

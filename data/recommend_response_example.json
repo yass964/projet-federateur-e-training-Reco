@@ -1,0 +1,39 @@
+{
+  "candidate_id": 42,
+  "strategy": "embedding_similarity",
+  "recommendations": [
+    {
+      "theme_id": 2,
+      "theme_name": "API REST avec Spring Boot",
+      "score": 0.82,
+      "matched_keywords": [
+        "api",
+        "spring",
+        "rest"
+      ],
+      "reason": "Votre objectif mentionne les API REST et Java."
+    },
+    {
+      "theme_id": 3,
+      "theme_name": "Spring Security et authentification JWT",
+      "score": 0.64,
+      "matched_keywords": [
+        "spring",
+        "securite"
+      ],
+      "reason": "Une API bancaire exige une authentification et des rôles."
+    },
+    {
+      "theme_id": 4,
+      "theme_name": "Persistance avec JPA et Hibernate",
+      "score": 0.58,
+      "matched_keywords": [
+        "sql",
+        "java"
+      ],
+      "reason": "Vos bases SQL se prolongent avec le mapping objet-relationnel."
+    }
+  ],
+  "warnings": [],
+  "model_version": "minilm-multilingual-v1"
+}
