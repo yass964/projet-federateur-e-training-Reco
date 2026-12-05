@@ -1,0 +1,39 @@
+# e-Training Reco - Séance 2 : base PostgreSQL 16 + pgvector (+ Adminer)
+# Démarrage : cp .env.example .env && docker compose up -d && docker compose ps
+# Les scripts de database/ s'exécutent à la PREMIÈRE initialisation du volume.
+# Réinitialiser : docker compose down -v && docker compose up -d
+services:
+  database:
+    image: pgvector/pgvector:pg16
+    container_name: etraining_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-etraining_db}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-etraining_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  adminer:                      # interface web d'administration (optionnelle)
+    image: adminer:latest
+    container_name: etraining_adminer
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "8086:8080"
+
+  # Séances suivantes : backend (Spring Boot), ai-service (FastAPI), frontend (React)
+
+volumes:
+  postgres_data:

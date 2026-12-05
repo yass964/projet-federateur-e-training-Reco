@@ -1,0 +1,154 @@
+theme_id,keyword
+1,java
+1,poo
+1,oop
+1,classes
+1,collections
+2,api
+2,rest
+2,spring
+2,spring boot
+2,json
+2,controller
+3,spring security
+3,jwt
+3,oauth2
+3,authentification
+3,securite
+4,jpa
+4,hibernate
+4,orm
+4,spring data
+4,transactions
+5,microservices
+5,api gateway
+5,resilience
+5,messaging
+5,distribue
+6,react
+6,hooks
+6,frontend
+6,spa
+6,composants
+6,javascript
+7,typescript
+7,typage
+7,javascript
+7,frontend
+8,html
+8,css
+8,javascript
+8,web
+8,responsive
+9,flutter
+9,dart
+9,mobile
+9,android
+9,ios
+9,applications mobiles
+10,python
+10,scripts
+10,pandas
+10,automatisation
+10,analyse de données
+11,fastapi
+11,python
+11,api
+11,pydantic
+11,async
+12,machine learning
+12,scikit-learn
+12,classification
+12,regression
+12,apprentissage supervisé
+13,deep learning
+13,pytorch
+13,reseaux de neurones
+13,gpu
+14,nlp
+14,embeddings
+14,transformers
+14,sentence-transformers
+14,similarité sémantique
+15,llm
+15,rag
+15,genai
+15,chatbot
+15,vector database
+16,etl
+16,pipeline
+16,airflow
+16,data engineering
+16,big data
+17,sql
+17,postgresql
+17,requetes
+17,jointures
+17,modelisation
+18,postgresql
+18,index
+18,performance
+18,jsonb
+18,pgvector
+19,nosql
+19,mongodb
+19,redis
+19,documents
+19,cache
+20,power bi
+20,dashboard
+20,visualisation
+20,reporting
+20,tableaux de bord
+21,docker
+21,conteneurs
+21,docker compose
+21,images
+21,deploiement
+22,kubernetes
+22,k8s
+22,orchestration
+22,helm
+22,production
+23,ci/cd
+23,github actions
+23,pipeline
+23,automatisation
+23,devops
+24,git
+24,github
+24,git flow
+24,branches
+24,pull request
+25,aws
+25,cloud
+25,ec2
+25,s3
+25,serverless
+26,securite
+26,owasp
+26,vulnerabilites
+26,pentest
+26,cryptographie
+27,iot
+27,embarque
+27,arduino
+27,esp32
+27,mqtt
+27,capteurs
+28,tests
+28,junit
+28,pytest
+28,tdd
+28,qualite
+28,sonarqube
+29,agile
+29,scrum
+29,kanban
+29,user stories
+29,product owner
+30,uml
+30,architecture
+30,design patterns
+30,modelisation
+30,clean architecture

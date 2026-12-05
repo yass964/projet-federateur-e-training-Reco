@@ -1,0 +1,31 @@
+theme_id,title,description,level,prerequisites,keywords
+1,Java et programmation orientée objet,"Fondamentaux du langage Java : classes, héritage, interfaces, collections et gestion des exceptions.",DEBUTANT,Notions de base en algorithmique,java;poo;oop;classes;collections
+2,API REST avec Spring Boot,"Concevoir et exposer des API REST avec Spring Boot : contrôleurs, DTO, validation, codes HTTP et documentation OpenAPI.",INTERMEDIAIRE,"Java, POO, notions HTTP",api;rest;spring;spring boot;json;controller
+3,Spring Security et authentification JWT,"Sécuriser une API : authentification par jeton JWT, gestion des rôles et autorisations, OAuth2 et bonnes pratiques.",AVANCE,"Spring Boot, API REST",spring security;jwt;oauth2;authentification;securite
+4,Persistance avec JPA et Hibernate,"Mapper des entités vers une base relationnelle : relations, requêtes JPQL, transactions et performances.",INTERMEDIAIRE,"Java, SQL",jpa;hibernate;orm;spring data;transactions
+5,Architecture microservices,"Découper un monolithe en services indépendants : communication, résilience, passerelle et observabilité.",AVANCE,"Spring Boot, REST, Docker",microservices;api gateway;resilience;messaging;distribue
+6,React et développement front-end,"Construire des interfaces web réactives avec React : composants, hooks, état, routage et appels d'API.",INTERMEDIAIRE,"HTML, CSS, JavaScript",react;hooks;frontend;spa;composants;javascript
+7,TypeScript pour applications web,Typer statiquement ses applications JavaScript pour des interfaces web plus fiables et maintenables.,INTERMEDIAIRE,JavaScript,typescript;typage;javascript;frontend
+8,"HTML, CSS et JavaScript pour débutants","Premiers pas du développement web : structure des pages, mise en forme responsive et interactivité.",DEBUTANT,Aucun,html;css;javascript;web;responsive
+9,Développement mobile avec Flutter,Créer des applications mobiles multiplateformes Android et iOS avec Flutter et le langage Dart.,INTERMEDIAIRE,Notions de programmation,flutter;dart;mobile;android;ios;applications mobiles
+10,Python pour la data et l'automatisation,Maîtriser Python pour analyser des données avec pandas et automatiser des tâches répétitives.,DEBUTANT,Aucun,python;scripts;pandas;automatisation;analyse de données
+11,API rapides avec FastAPI,"Développer et exposer des services web Python performants, validés par Pydantic, avec FastAPI.",INTERMEDIAIRE,Python,fastapi;python;api;pydantic;async
+12,Fondamentaux du machine learning,Entraîner et évaluer des modèles de classification et de régression avec scikit-learn.,INTERMEDIAIRE,"Python, statistiques",machine learning;scikit-learn;classification;regression;apprentissage supervisé
+13,Deep learning avec PyTorch,Concevoir et entraîner des réseaux de neurones profonds avec PyTorch.,AVANCE,"Machine learning, Python",deep learning;pytorch;reseaux de neurones;gpu
+14,Traitement du langage naturel et embeddings,Représenter des textes par des embeddings et construire des moteurs de recherche sémantique.,AVANCE,"Python, machine learning",nlp;embeddings;transformers;sentence-transformers;similarité sémantique
+15,IA générative et RAG,Bâtir des assistants et chatbots appuyés sur des LLM et la recherche augmentée (RAG).,AVANCE,"Python, API, embeddings",llm;rag;genai;chatbot;vector database
+16,Data engineering et pipelines ETL,"Concevoir des pipelines de collecte, transformation et chargement de données.",INTERMEDIAIRE,"SQL, Python",etl;pipeline;airflow;data engineering;big data
+17,SQL et bases de données relationnelles,"Modéliser une base de données et écrire des requêtes SQL : jointures, agrégations, contraintes.",DEBUTANT,Aucun,sql;postgresql;requetes;jointures;modelisation
+18,PostgreSQL avancé et optimisation,"Optimiser des requêtes PostgreSQL : index, plans d'exécution, JSONB et recherche vectorielle.",AVANCE,SQL,postgresql;index;performance;jsonb;pgvector
+19,"Bases de données NoSQL (MongoDB, Redis)",Stocker des documents JSON et gérer un cache haute performance avec MongoDB et Redis.,INTERMEDIAIRE,SQL,nosql;mongodb;redis;documents;cache
+20,Data visualisation et Power BI,Construire des tableaux de bord et rapports pour piloter l'activité avec Power BI.,DEBUTANT,Excel,power bi;dashboard;visualisation;reporting;tableaux de bord
+21,Docker et conteneurisation,Empaqueter et déployer des applications dans des conteneurs avec Docker et Docker Compose.,DEBUTANT,Ligne de commande Linux,docker;conteneurs;docker compose;images;deploiement
+22,Kubernetes et orchestration,"Orchestrer des conteneurs en production : pods, services, déploiements et Helm.",AVANCE,Docker,kubernetes;k8s;orchestration;helm;production
+23,CI/CD avec GitHub Actions,"Automatiser build, tests et déploiement à chaque push avec GitHub Actions.",INTERMEDIAIRE,"Git, tests",ci/cd;github actions;pipeline;automatisation;devops
+24,Git et travail collaboratif,"Maîtriser Git, les branches, les pull requests et les workflows d'équipe comme Git Flow.",DEBUTANT,Aucun,git;github;git flow;branches;pull request
+25,Cloud AWS pour développeurs,"Déployer et exploiter des applications sur AWS : calcul, stockage, réseau et serverless.",INTERMEDIAIRE,"Linux, réseaux",aws;cloud;ec2;s3;serverless
+26,Cybersécurité applicative,"Identifier et corriger les failles OWASP, et protéger applications web et API.",INTERMEDIAIRE,"Web, API",securite;owasp;vulnerabilites;pentest;cryptographie
+27,Internet des objets et systèmes embarqués,"Connecter des capteurs et microcontrôleurs, et transmettre les mesures via MQTT vers le cloud.",INTERMEDIAIRE,"C ou Python, électronique de base",iot;embarque;arduino;esp32;mqtt;capteurs
+28,Tests logiciels et qualité de code,"Écrire des tests automatisés fiables (unitaires, intégration, TDD) et suivre la qualité du code.",INTERMEDIAIRE,Java ou Python,tests;junit;pytest;tdd;qualite;sonarqube
+29,Méthodes agiles et gestion de projet Scrum,"Piloter un projet avec Scrum et Kanban : rôles, backlog, user stories et cérémonies.",DEBUTANT,Aucun,agile;scrum;kanban;user stories;product owner
+30,Conception UML et architecture logicielle,"Concevoir une architecture propre : diagrammes UML, design patterns et séparation des responsabilités.",INTERMEDIAIRE,Programmation orientée objet,uml;architecture;design patterns;modelisation;clean architecture

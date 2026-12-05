@@ -1,0 +1,72 @@
+{
+  "candidate_id": 42,
+  "profile": {
+    "objectives": "Je veux développer des API REST pour une banque",
+    "skills": "Java, bases SQL",
+    "level": "INTERMEDIAIRE"
+  },
+  "themes": [
+    {
+      "theme_id": 1,
+      "title": "Java et programmation orientée objet",
+      "description": "Fondamentaux du langage Java : classes, héritage, interfaces, collections et gestion des exceptions.",
+      "level": "DEBUTANT",
+      "prerequisites": "Notions de base en algorithmique",
+      "keywords": [
+        "java",
+        "poo",
+        "oop",
+        "classes",
+        "collections"
+      ]
+    },
+    {
+      "theme_id": 2,
+      "title": "API REST avec Spring Boot",
+      "description": "Concevoir et exposer des API REST avec Spring Boot : contrôleurs, DTO, validation, codes HTTP et documentation OpenAPI.",
+      "level": "INTERMEDIAIRE",
+      "prerequisites": "Java, POO, notions HTTP",
+      "keywords": [
+        "api",
+        "rest",
+        "spring",
+        "spring boot",
+        "json",
+        "controller"
+      ]
+    },
+    {
+      "theme_id": 3,
+      "title": "Spring Security et authentification JWT",
+      "description": "Sécuriser une API : authentification par jeton JWT, gestion des rôles et autorisations, OAuth2 et bonnes pratiques.",
+      "level": "AVANCE",
+      "prerequisites": "Spring Boot, API REST",
+      "keywords": [
+        "spring security",
+        "jwt",
+        "oauth2",
+        "authentification",
+        "securite"
+      ]
+    },
+    {
+      "theme_id": 4,
+      "title": "Persistance avec JPA et Hibernate",
+      "description": "Mapper des entités vers une base relationnelle : relations, requêtes JPQL, transactions et performances.",
+      "level": "INTERMEDIAIRE",
+      "prerequisites": "Java, SQL",
+      "keywords": [
+        "jpa",
+        "hibernate",
+        "orm",
+        "spring data",
+        "transactions"
+      ]
+    }
+  ],
+  "popular_theme_ids": [
+    2,
+    17,
+    21
+  ]
+}
