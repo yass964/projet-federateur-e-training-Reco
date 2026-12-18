@@ -1,0 +1,14 @@
+{
+  "candidate_id": 9,
+  "profile": {
+    "objectives": "Je veux développer des API REST pour une banque",
+    "skills": "Java, bases SQL",
+    "level": "INTERMEDIAIRE"
+  },
+  "themes": [],
+  "popular_theme_ids": [
+    2,
+    17,
+    21
+  ]
+}

@@ -8,5 +8,6 @@
 | `recommend_request_example.json` | Exemple de requête Spring Boot vers `POST /recommend`. |
 | `recommend_response_example.json` | Réponse nominale (`embedding_similarity`). |
 | `recommend_response_fallback_example.json` | Réponse du cas profil vide (`popular_fallback` + `warnings`). |
+| `edge_cases/` | Entrées volontairement dégradées pour la démonstration des cas limites du PoC (`poc_inference.py --edge-cases`) : fichier vide, JSON corrompu, niveau hors contrat, catalogue vide. |
 
 Données rédigées par l'équipe (catalogue) et synthétiques (profils). Le catalogue pourra être enrichi par un dataset public de cours (Kaggle).
