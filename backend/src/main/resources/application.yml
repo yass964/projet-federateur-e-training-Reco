@@ -1,0 +1,36 @@
+# e-Training Reco - Backend (Séance 4)
+# Les identifiants PostgreSQL viennent du fichier .env de la racine du dépôt (jamais commité) :
+# « spring.config.import » le lit tel quel quand on lance Maven depuis le dossier backend/.
+spring:
+  application:
+    name: etraining-backend
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:etraining_db}
+    username: ${POSTGRES_USER:postgres}
+    password: ${POSTGRES_PASSWORD:postgres}
+  jpa:
+    open-in-view: false          # la couche web ne touche jamais à la base
+    hibernate:
+      ddl-auto: none             # le schéma appartient à database/schema.sql (Séance 2)
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+
+server:
+  port: 8000
+
+springdoc:
+  swagger-ui:
+    path: /docs                  # Swagger : http://localhost:8000/docs
+
+# Micro-service IA (FastAPI)
+ai-service:
+  url: ${AI_SERVICE_URL:http://localhost:8001}
+  timeout-ms: 8000               # timeout strict de lecture (inférence attendue : 0,5 à 3 s)
+
+# CORS : origine du futur frontend React/Next.js
+cors:
+  allowed-origins: http://localhost:3000
