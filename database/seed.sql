@@ -2,11 +2,11 @@
 -- Rejouable uniquement sur base vide (docker compose down -v pour réinitialiser).
 BEGIN;
 
-INSERT INTO users (email, hashed_password, role) VALUES
-  ('responsable@etraining.example', '$2b$10$Bfundgq8Z6/HIj.ePXddqeIw88Qa2MGjteyX5CQVxLJt/21unYlsq', 'RESPONSABLE'),
-  ('mohammed@example.com', '$2b$10$Bfundgq8Z6/HIj.ePXddqeIw88Qa2MGjteyX5CQVxLJt/21unYlsq', 'CANDIDAT'),
-  ('sarra@example.com', '$2b$10$Bfundgq8Z6/HIj.ePXddqeIw88Qa2MGjteyX5CQVxLJt/21unYlsq', 'CANDIDAT'),
-  ('nouveau@example.com', '$2b$10$Bfundgq8Z6/HIj.ePXddqeIw88Qa2MGjteyX5CQVxLJt/21unYlsq', 'CANDIDAT');
+INSERT INTO users (first_name, last_name, email, hashed_password, role) VALUES
+  ('Responsable', 'eTraining', 'responsable@etraining.example', '$2b$10$Bfundgq8Z6/HIj.ePXddqeIw88Qa2MGjteyX5CQVxLJt/21unYlsq', 'RESPONSABLE'),
+  ('Mohammed', 'Candidat', 'mohammed@example.com', '$2b$10$Bfundgq8Z6/HIj.ePXddqeIw88Qa2MGjteyX5CQVxLJt/21unYlsq', 'CANDIDAT'),
+  ('Sarra', 'Candidate', 'sarra@example.com', '$2b$10$Bfundgq8Z6/HIj.ePXddqeIw88Qa2MGjteyX5CQVxLJt/21unYlsq', 'CANDIDAT'),
+  ('Nouveau', 'Candidat', 'nouveau@example.com', '$2b$10$Bfundgq8Z6/HIj.ePXddqeIw88Qa2MGjteyX5CQVxLJt/21unYlsq', 'CANDIDAT');
 
 INSERT INTO candidate_profiles (user_id, objectives, skills, level)
 SELECT id, 'Je veux développer des API REST pour une banque', 'Java, bases SQL', 'INTERMEDIAIRE' FROM users WHERE email='mohammed@example.com'
