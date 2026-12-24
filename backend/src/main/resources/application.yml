@@ -21,6 +21,10 @@ spring:
 
 server:
   port: 8000
+  servlet:
+    session:
+      cookie:
+        same-site: lax
 
 springdoc:
   swagger-ui:

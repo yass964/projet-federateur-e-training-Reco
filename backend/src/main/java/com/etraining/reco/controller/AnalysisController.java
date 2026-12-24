@@ -11,6 +11,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -37,7 +38,9 @@ public class AnalysisController {
                     + "(tables recommendations et recommendation_items) et renvoie le top 3 avec score et justification.")
     @ApiResponse(responseCode = "201", description = "Analyse créée et persistée",
             content = @Content(schema = @Schema(implementation = AnalysisResponse.class)))
-    @ApiResponse(responseCode = "404", description = "Candidat introuvable",
+    @ApiResponse(responseCode = "401", description = "Authentification requise",
+            content = @Content(schema = @Schema(implementation = ApiError.class)))
+    @ApiResponse(responseCode = "403", description = "Compte candidat requis",
             content = @Content(schema = @Schema(implementation = ApiError.class)))
     @ApiResponse(responseCode = "422", description = "Payload invalide (texte trop court, niveau inconnu, champ manquant…)",
             content = @Content(schema = @Schema(implementation = ApiError.class)))
@@ -47,7 +50,7 @@ public class AnalysisController {
             content = @Content(schema = @Schema(implementation = ApiError.class)))
     @ApiResponse(responseCode = "504", description = "Micro-service IA trop lent (timeout)",
             content = @Content(schema = @Schema(implementation = ApiError.class)))
-    public AnalysisResponse analyze(@Valid @RequestBody AnalysisRequest request) {
-        return analysisService.analyze(request);
+    public AnalysisResponse analyze(@Valid @RequestBody AnalysisRequest request, Authentication authentication) {
+        return analysisService.analyze(request, authentication.getName());
     }
 }

@@ -15,25 +15,19 @@ class AnalysisRequestValidationTest {
 
     @Test
     void requeteValideEstAcceptee() {
-        var request = new AnalysisRequest(2L, "Je veux automatiser mes déploiements", "Git, Docker", Level.INTERMEDIAIRE);
+        var request = new AnalysisRequest("Je veux automatiser mes déploiements", "Git, Docker", Level.INTERMEDIAIRE);
         assertTrue(VALIDATOR.validate(request).isEmpty());
     }
 
     @Test
     void objectifsTropCourtsSontRefuses() {
-        var request = new AnalysisRequest(2L, "abc", null, null);
+        var request = new AnalysisRequest("abc", null, null);
         assertEquals(1, VALIDATOR.validate(request).size());
     }
 
     @Test
     void objectifsVidesSontRefuses() {
-        var request = new AnalysisRequest(2L, "   ", null, null);
+        var request = new AnalysisRequest("   ", null, null);
         assertTrue(VALIDATOR.validate(request).size() >= 1);
-    }
-
-    @Test
-    void identifiantCandidatObligatoireEtPositif() {
-        assertEquals(1, VALIDATOR.validate(new AnalysisRequest(null, "Objectif valide", null, null)).size());
-        assertEquals(1, VALIDATOR.validate(new AnalysisRequest(-5L, "Objectif valide", null, null)).size());
     }
 }

@@ -8,6 +8,7 @@ import com.etraining.reco.dto.RecommendedTheme;
 import com.etraining.reco.entity.Recommendation;
 import com.etraining.reco.entity.RecommendationItem;
 import com.etraining.reco.entity.Theme;
+import com.etraining.reco.entity.User;
 import com.etraining.reco.exception.ApiException;
 import com.etraining.reco.repository.RecommendationRepository;
 import com.etraining.reco.repository.ThemeRepository;
@@ -50,11 +51,11 @@ public class AnalysisService {
         this.objectMapper = objectMapper;
     }
 
-    public AnalysisResponse analyze(AnalysisRequest request) {
-        if (!users.existsById(request.candidateId())) {
-            throw new ApiException(HttpStatus.NOT_FOUND, "CANDIDATE_NOT_FOUND",
-                    "Aucun candidat avec l'identifiant " + request.candidateId() + ".");
-        }
+    public AnalysisResponse analyze(AnalysisRequest request, String email) {
+        User candidate = users.findByEmailIgnoreCase(email)
+                .filter(user -> "CANDIDAT".equals(user.getRole()))
+                .orElseThrow(() -> new ApiException(HttpStatus.FORBIDDEN, "CANDIDATE_ACCOUNT_REQUIRED",
+                        "Cette analyse est réservée aux comptes candidat."));
 
         List<Theme> catalogue = themes.findActiveWithKeywords();
         if (catalogue.isEmpty()) {
@@ -63,13 +64,14 @@ public class AnalysisService {
         }
         List<Long> popularIds = themes.findPopularThemeIds().stream().map(Number::longValue).toList();
 
-        AiContract.RecommendResponse ai = aiClient.recommend(toAiRequest(request, catalogue, popularIds));
+        AiContract.RecommendResponse ai = aiClient.recommend(
+                toAiRequest(request, candidate.getId(), catalogue, popularIds));
 
         Map<Long, Theme> byId = catalogue.stream().collect(Collectors.toMap(Theme::getId, Function.identity()));
         checkAiResponse(ai, byId);
 
         Recommendation reco = new Recommendation(
-                request.candidateId(),
+                candidate.getId(),
                 profileSnapshot(request),
                 ai.strategy(),
                 ai.modelVersion(),
@@ -89,7 +91,7 @@ public class AnalysisService {
         return toResponse(saved, byId);
     }
 
-    private AiContract.RecommendRequest toAiRequest(AnalysisRequest request, List<Theme> catalogue,
+    private AiContract.RecommendRequest toAiRequest(AnalysisRequest request, Long candidateId, List<Theme> catalogue,
                                                     List<Long> popularIds) {
         List<AiContract.ThemeIn> themeList = catalogue.stream()
                 .map(t -> new AiContract.ThemeIn(
@@ -100,7 +102,7 @@ public class AnalysisService {
                 request.objectives(),
                 request.skills() == null ? "" : request.skills(),
                 request.level() == null ? null : request.level().name());
-        return new AiContract.RecommendRequest(request.candidateId(), profile, themeList, popularIds);
+        return new AiContract.RecommendRequest(candidateId, profile, themeList, popularIds);
     }
 
     /** Zéro confiance : on ne persiste jamais une sortie IA incohérente avec le catalogue ou la base. */
