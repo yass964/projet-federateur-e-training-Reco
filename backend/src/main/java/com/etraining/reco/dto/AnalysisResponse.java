@@ -10,7 +10,8 @@ import java.util.List;
 public record AnalysisResponse(
         @Schema(description = "Identifiant de l'analyse (recommendations.id)", example = "2") Long id,
         @Schema(example = "2") Long candidateId,
-        @Schema(description = "embedding_similarity ou popular_fallback", example = "embedding_similarity") String strategy,
+        @Schema(description = "embedding_similarity ou popular_fallback", example = "embedding_similarity")
+        String strategy,
         @Schema(example = "minilm-multilingual-v1") String modelVersion,
         List<RecommendedTheme> recommendations,
         @Schema(description = "Avertissements destinés à l'utilisateur (repli, troncature…)") List<String> warnings,

@@ -64,7 +64,8 @@ def health(ai: AIService = Depends(get_ai_service)) -> HealthResponse:
         "Profil vide ou confiance insuffisante : stratégie `popular_fallback` avec un avertissement. "
         "Requête hors contrat : HTTP 422."
     ),
-    responses={422: {"description": "Requête non conforme au contrat (champ manquant, niveau invalide, thèmes vides, ids en double…)"}},
+    responses={422: {"description": "Requête non conforme au contrat (champ manquant, niveau invalide, "
+                              "thèmes vides, ids en double…)"}},
 )
 def recommend(payload: RecommendRequest, ai: AIService = Depends(get_ai_service)) -> AIAnalysisResult:
     # `payload` est déjà validé par Pydantic : toute violation du contrat renvoie 422 sans entrer ici.

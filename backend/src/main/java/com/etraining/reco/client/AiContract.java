@@ -16,7 +16,8 @@ public final class AiContract {
     }
 
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
-    public record RecommendRequest(Long candidateId, Profile profile, List<ThemeIn> themes, List<Long> popularThemeIds) {
+    public record RecommendRequest(Long candidateId, Profile profile, List<ThemeIn> themes,
+                                   List<Long> popularThemeIds) {
     }
 
     @JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
