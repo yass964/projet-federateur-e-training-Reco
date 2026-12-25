@@ -35,14 +35,16 @@ public class AnalysisController {
     @Operation(
             summary = "Analyser un profil et recommander 3 thèmes",
             description = "Envoie le profil au micro-service IA (FastAPI), enregistre l'analyse dans PostgreSQL "
-                    + "(tables recommendations et recommendation_items) et renvoie le top 3 avec score et justification.")
+                    + "(tables recommendations et recommendation_items) "
+                    + "et renvoie le top 3 avec score et justification.")
     @ApiResponse(responseCode = "201", description = "Analyse créée et persistée",
             content = @Content(schema = @Schema(implementation = AnalysisResponse.class)))
     @ApiResponse(responseCode = "401", description = "Authentification requise",
             content = @Content(schema = @Schema(implementation = ApiError.class)))
     @ApiResponse(responseCode = "403", description = "Compte candidat requis",
             content = @Content(schema = @Schema(implementation = ApiError.class)))
-    @ApiResponse(responseCode = "422", description = "Payload invalide (texte trop court, niveau inconnu, champ manquant…)",
+    @ApiResponse(responseCode = "422", description = "Payload invalide (texte trop court, niveau inconnu, "
+            + "champ manquant…)",
             content = @Content(schema = @Schema(implementation = ApiError.class)))
     @ApiResponse(responseCode = "502", description = "Réponse incohérente du micro-service IA",
             content = @Content(schema = @Schema(implementation = ApiError.class)))

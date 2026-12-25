@@ -1,0 +1,10 @@
+line-length = 120
+target-version = "py311"
+
+[lint]
+# E/W : PEP 8, F : erreurs (imports et variables inutilisés), I : ordre des imports
+select = ["E", "W", "F", "I"]
+
+[lint.per-file-ignores]
+# PoC de la Séance 3, conservé tel quel : seules les lignes longues sont tolérées
+"poc_inference.py" = ["E501"]
