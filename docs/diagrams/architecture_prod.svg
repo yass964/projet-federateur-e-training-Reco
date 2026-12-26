@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 330" font-family="Arial, sans-serif" font-size="15">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#334155"/></marker></defs>
+  <rect width="960" height="330" fill="#fff"/>
+  <rect x="160" y="30" width="360" height="190" rx="10" fill="none" stroke="#2563eb" stroke-dasharray="6 4"/>
+  <text x="172" y="52" fill="#2563eb">frontend-net</text>
+  <rect x="345" y="60" width="600" height="250" rx="10" fill="none" stroke="#15803d" stroke-dasharray="6 4"/>
+  <text x="933" y="300" fill="#15803d" text-anchor="end">backend-net (non exposé)</text>
+  <g fill="#f1f5f9" stroke="#1e293b" stroke-width="1.5">
+    <rect x="10" y="100" width="110" height="70" rx="8"/>
+    <rect x="175" y="90" width="150" height="90" rx="8"/>
+    <rect x="360" y="90" width="150" height="90" rx="8"/>
+    <rect x="740" y="75" width="190" height="80" rx="8"/>
+    <rect x="740" y="195" width="190" height="80" rx="8"/>
+  </g>
+  <g text-anchor="middle" fill="#0f172a">
+    <text x="65" y="140">Navigateur</text>
+    <text x="250" y="120" font-weight="bold">frontend</text><text x="250" y="142">Nginx + React</text><text x="250" y="162">port 3000 publié</text>
+    <text x="435" y="120" font-weight="bold">backend</text><text x="435" y="142">Spring Boot 3.3</text><text x="435" y="162">session + CSRF</text>
+    <text x="835" y="102" font-weight="bold">ai-service</text><text x="835" y="124">FastAPI, sans état</text><text x="835" y="144">similarité cosinus</text>
+    <text x="835" y="222" font-weight="bold">database</text><text x="835" y="244">PostgreSQL 16</text><text x="835" y="264">volume postgres_data</text>
+    <text x="625" y="90" font-size="13">POST /recommend (JSON)</text><text x="625" y="255" font-size="13">JPA / JDBC</text>
+  </g>
+  <g stroke="#334155" stroke-width="1.8" fill="none" marker-end="url(#a)">
+    <path d="M120 135H173"/><path d="M325 135H358"/><path d="M510 120L738 105"/><path d="M510 155L738 230"/>
+  </g>
+  <text x="65" y="195" text-anchor="middle" font-size="13">HTTP(S)</text>
+  <text x="342" y="200" text-anchor="middle" font-size="13">/api</text>
+</svg>

@@ -1,0 +1,71 @@
+# e-Training Reco : orchestration de production
+#   docker compose -f docker-compose.prod.yml up --build -d
+# Seul le frontend est publié. La base et l'IA ne sont pas joignables depuis l'hôte.
+name: etraining-prod
+
+services:
+  database:
+    image: pgvector/pgvector:pg16
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?définir POSTGRES_USER dans .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?définir POSTGRES_PASSWORD dans .env}
+      POSTGRES_DB: ${POSTGRES_DB:?définir POSTGRES_DB dans .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [backend-net]
+
+  ai-service:
+    build:
+      context: ./ai-service
+      args:
+        EMBEDDINGS: ${AI_IMAGE_EMBEDDINGS:-full}
+    restart: always
+    environment:
+      AI_EMBEDDING_BACKEND: ${AI_EMBEDDING_BACKEND:-auto}
+    networks: [backend-net]
+
+  backend:
+    build: ./backend
+    restart: always
+    environment:
+      POSTGRES_HOST: database
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+      AI_SERVICE_URL: http://ai-service:8001
+      CORS_ALLOWED_ORIGINS: ${PUBLIC_URL:-http://localhost:3000}
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SPRINGDOC_SWAGGER_UI_ENABLED: "false"
+      SPRINGDOC_API_DOCS_ENABLED: "false"
+    depends_on:
+      database:
+        condition: service_healthy
+      ai-service:
+        condition: service_healthy
+    networks: [backend-net, frontend-net]
+
+  frontend:
+    build: ./frontend
+    restart: always
+    ports:
+      - "${FRONTEND_PORT:-3000}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks: [frontend-net]
+
+networks:
+  frontend-net:
+  backend-net:
+
+volumes:
+  postgres_data:

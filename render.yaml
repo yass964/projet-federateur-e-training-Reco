@@ -1,0 +1,62 @@
+# Blueprint Render : New > Blueprint > choisir ce dépôt. Voir docs/deploiement_cloud.md
+databases:
+  - name: etraining-db
+    plan: free
+    postgresMajorVersion: "16"
+    databaseName: etraining_db
+    user: etraining
+
+services:
+  - type: web
+    name: etraining-ai
+    runtime: docker
+    plan: free
+    dockerfilePath: ./ai-service/Dockerfile
+    dockerContext: ./ai-service
+    healthCheckPath: /health
+    envVars:
+      - key: EMBEDDINGS          # argument de build : image légère (512 Mo de RAM)
+        value: lite
+      - key: AI_EMBEDDING_BACKEND
+        value: tfidf
+
+  - type: web
+    name: etraining-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: POSTGRES_HOST
+        fromDatabase: {name: etraining-db, property: host}
+      - key: POSTGRES_PORT
+        fromDatabase: {name: etraining-db, property: port}
+      - key: POSTGRES_DB
+        fromDatabase: {name: etraining-db, property: database}
+      - key: POSTGRES_USER
+        fromDatabase: {name: etraining-db, property: user}
+      - key: POSTGRES_PASSWORD
+        fromDatabase: {name: etraining-db, property: password}
+      - key: AI_SERVICE_URL      # URL https de etraining-ai
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS   # URL https de etraining-frontend
+        sync: false
+      - key: SERVER_FORWARD_HEADERS_STRATEGY
+        value: framework
+      - key: SERVER_SERVLET_SESSION_COOKIE_SECURE
+        value: "true"
+      - key: SPRINGDOC_SWAGGER_UI_ENABLED
+        value: "false"
+      - key: SPRINGDOC_API_DOCS_ENABLED
+        value: "false"
+
+  - type: web
+    name: etraining-frontend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./frontend/Dockerfile
+    dockerContext: ./frontend
+    envVars:
+      - key: BACKEND_URL         # URL https de etraining-backend, sans « / » final
+        sync: false

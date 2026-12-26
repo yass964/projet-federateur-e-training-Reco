@@ -29,3 +29,7 @@ models/
 
 # Docker
 docker-compose.override.yml
+
+# Couverture
+.coverage
+.ruff_cache/
