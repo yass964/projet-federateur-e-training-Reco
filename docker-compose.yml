@@ -1,39 +1,139 @@
-# e-Training Reco - Séance 2 : base PostgreSQL 16 + pgvector (+ Adminer)
-# Démarrage : cp .env.example .env && docker compose up -d && docker compose ps
-# Les scripts de database/ s'exécutent à la PREMIÈRE initialisation du volume.
-# Réinitialiser : docker compose down -v && docker compose up -d
+
+
+
+
+
+# e-Training Reco : pile complète en local
+#   cp .env.example .env
+#   docker compose up --build
+# Application : http://localhost:3000   Swagger : http://localhost:8000/docs et :8001/docs
+# Les scripts de database/ s'exécutent à la PREMIÈRE initialisation du volume (reset : docker compose down -v).
 services:
   database:
     image: pgvector/pgvector:pg16
-    container_name: etraining_postgres
-    restart: always
+    restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: ${POSTGRES_DB:-etraining_db}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
       - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-etraining_db}"]
+      # -h 127.0.0.1 : « healthy » seulement après la fin des scripts d'initialisation
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
-      retries: 5
+      retries: 10
 
-  adminer:                      # interface web d'administration (optionnelle)
-    image: adminer:latest
-    container_name: etraining_adminer
+  ai-service:
+    build:
+      context: ./ai-service
+      args:
+        EMBEDDINGS: ${AI_IMAGE_EMBEDDINGS:-full}
     restart: unless-stopped
+    environment:
+      AI_EMBEDDING_BACKEND: ${AI_EMBEDDING_BACKEND:-auto}
+    ports:
+      - "127.0.0.1:8001:8001"
+    volumes:
+      - ./data:/data:ro          # pour : docker compose exec ai-service python poc_inference.py --evaluate
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: database
+      POSTGRES_PORT: 5432
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-etraining_db}
+      AI_SERVICE_URL: http://ai-service:8001
+    ports:
+      - "127.0.0.1:8000:8000"
     depends_on:
       database:
         condition: service_healthy
-    ports:
-      - "8086:8080"
+      ai-service:
+        condition: service_healthy
 
-  # Séances suivantes : backend (Spring Boot), ai-service (FastAPI), frontend (React)
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "3000:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  adminer:                       # optionnel : docker compose --profile tools up
+    image: adminer:latest
+    profiles: ["tools"]
+    ports:
+      - "127.0.0.1:8086:8080"
+    depends_on:
+      database:
+        condition: service_healthy
 
 volumes:
   postgres_data:
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# services:
+#   database:
+#     image: pgvector/pgvector:pg16
+#     container_name: etraining_postgres
+#     restart: always
+#     environment:
+#       POSTGRES_USER: ${POSTGRES_USER:-postgres}
+#       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+#       POSTGRES_DB: ${POSTGRES_DB:-etraining_db}
+#     ports:
+#       - "${POSTGRES_PORT:-5432}:5432"
+#     volumes:
+#       - postgres_data:/var/lib/postgresql/data
+#       - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+#       - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql:ro
+#     healthcheck:
+#       test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-etraining_db}"]
+#       interval: 5s
+#       timeout: 5s
+#       retries: 5
+
+#   adminer:
+#     image: adminer:latest
+#     container_name: etraining_adminer
+#     restart: unless-stopped
+#     depends_on:
+#       database:
+#         condition: service_healthy
+#     ports:
+#       - "8086:8080"
+
+# volumes:
+#   postgres_data:

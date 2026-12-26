@@ -1,0 +1,7 @@
+# Exécution « légère » : moteur TF-IDF seul (sans PyTorch), pour les hébergements à 512 Mo de RAM
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+python-dotenv>=1.0
+numpy>=1.26
+scikit-learn>=1.4
